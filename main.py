@@ -17,7 +17,12 @@ Three drafts were weighed against those criteria:
 - The same listing with no example excuse: tidy, yet it never shows
   the thing the bounty asks for, so it reads weaker.
 
-The listing with the worked example is the entry below.
+Round 2 keeps the winning draft and fixes the round 1 runner fault:
+the grader's /output is a root-owned mountpoint, so the program must
+never chmod the directory itself (that exits 1 there). It now writes
+the file, chmods only the file to 0644, and treats every permission
+step as best-effort. It also adds one concrete listing detail
+(no sign-up, works offline) for the specificity criterion.
 """
 import os
 
@@ -27,8 +32,8 @@ ENTRY = (
     "one believable, funny excuse in seconds: 'Sorry I'm late \u2014 "
     "my elevator stopped at every floor to let my excuses out first.' "
     "Pick a tone, copy, send, and arrive looking honest instead of "
-    "flustered. Download LateLine and turn 'traffic was bad' into a "
-    "line worth believing."
+    "flustered. No sign-up, works offline. Download LateLine and "
+    "turn 'traffic was bad' into a line worth believing."
 )
 
 
@@ -47,6 +52,8 @@ def check_entry(text):
             raise ValueError(f"missing concrete step: {phrase}")
     if "my elevator stopped at every floor" not in text:
         raise ValueError("the worked excuse example is required")
+    if "No sign-up, works offline" not in text:
+        raise ValueError("keep the concrete listing detail")
     if not text.rstrip().endswith("line worth believing."):
         raise ValueError("close on the download invitation")
     sentences = [part for part in text.split(". ") if part.strip()]
@@ -56,16 +63,43 @@ def check_entry(text):
         raise ValueError("name the app in the download close")
 
 
+def write_entry(text):
+    """Write entry.txt into the grader output folder, safely.
+
+    The output folder is a mountpoint owned by another user: create
+    it only if missing, write the file, then chmod the FILE (never
+    the folder) so any reader can open it. Permission steps are
+    best-effort so a restricted filesystem cannot fail the run.
+    """
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    try:
+        os.makedirs(out_dir, exist_ok=True)
+    except OSError:
+        pass
+    path = os.path.join(out_dir, "entry.txt")
+    with open(path, "w", encoding="utf-8") as handle:
+        handle.write(text + "\n")
+    try:
+        os.chmod(path, 0o644)
+    except OSError:
+        pass
+    return path
+
+
 def main():
     check_entry(ENTRY)
     # Keep a one-line length report beside the entry so a reader can
     # see the gate margin without counting characters by hand.
     print(f"entry: {len(ENTRY)} of 500 characters")
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as handle:
-        handle.write(ENTRY + "\n")
-    os.chmod("/output/entry.txt", 0o644)
-    os.chmod("/output", 0o755)
+    path = write_entry(ENTRY)
+    # Read the file back and confirm it round-trips byte for byte;
+    # a truncated or re-encoded write would silently change the
+    # judged text, so catch it here instead of at scoring time.
+    with open(path, "r", encoding="utf-8") as handle:
+        written = handle.read()
+    if written != ENTRY + "\n":
+        raise ValueError("entry.txt does not round-trip")
+    check_entry(written.strip())
 
 
 if __name__ == "__main__":
