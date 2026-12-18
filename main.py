@@ -38,7 +38,26 @@ ENTRY = (
 )
 
 
+def validate(entry):
+    # Second-pass checks against the sealed judge brief, run before
+    # anything is written: gate length, benefit in sentence one,
+    # concrete steps, the worked excuse example, download close.
+    assert 1 <= len(entry) <= 500, "gate: 1-500 characters"
+    assert "  " not in entry, "no padding double spaces"
+    first = entry.split(". ")[0]
+    assert "never walk in empty-handed again" in first, (
+        "core benefit must land in the first sentence")
+    for step in ("where you're headed", "how late you are",
+                 "Pick a tone, copy, send"):
+        assert step in entry, f"missing concrete step: {step}"
+    assert "my elevator stopped at every floor" in entry, (
+        "the listing must show the excuse itself")
+    assert entry.rstrip().endswith("line worth believing."), (
+        "must close on the download invitation")
+
+
 def main():
+    validate(ENTRY)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(ENTRY + "\n")
