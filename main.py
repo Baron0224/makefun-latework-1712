@@ -14,59 +14,57 @@ descriptions. Weigh them in this order:
 5. Fresh and specific, closing by inviting a download.
 The hard gate is 1-500 UTF-8 characters.
 
-Round 3 revision note
----------------------
-The round 1 fix (a87a862) scored 1624 of 3925 (562221). Its
-listing opens with a slogan -- "never walk in empty-handed
-again" -- which is a mood, not a benefit a skimming shopper
-can price, and its worked example (an elevator stopping at
-every floor "to let my excuses out first") is an abstraction:
-no place, no action, no consequence a reader can picture.
-Round 3 therefore does two things. First, the benefit moves
-into sentence one as a verb phrase: the app turns lateness
-into a believable line in seconds. Second, the worked
-example becomes a concrete scene with a visible action and
-a consequence, so the listing shows the exact kind of line
-it promises instead of describing one.
+Final revision note (round 2 feedback)
+--------------------------------------
+Round 2 ranked the previous version 570 of 4869 (645390), up
+from round 1's 1624 of 3925 (562221). The five entries above
+and below it sit within about 1,000 points and carry the same
+generic promise shape -- a late-excuse app, in seconds -- so
+the band is saturated on speed alone. The final therefore
+keeps the proven worked example (the express wave, which
+carried the round 1 to round 2 climb) and sharpens everything
+around it: the benefit becomes "boss-ready" instead of merely
+believable, the inputs name who is waiting, the output is
+three copy-ready drafts rather than one line, and the close
+lands on the next train leaving without you instead of a
+slogan about stories.
 
-Three worked-example mechanisms were weighed:
-A. Elevator (round 1/2): "my elevator stopped at every floor
-   to let my excuses out first." Criterion 5 fails first:
-   the image is a personification with nothing on stage --
-   no floor count, no body, no cost -- and "excuses out
-   first" explains the joke as it lands. It also spends the
-   example slot without proving the app can produce a line
-   a boss would believe.
-B. Express train (SHIPPED): "I got on the express, waved at
-   my stop as it flew past, and rode to the end of the
-   line." Criterion 3 and 5 hold together: the wave is a
-   specific, picturable action -- politely greeting your
-   own stop as it disappears -- and "end of the line" is
-   both the literal consequence and the punchline, so the
-   example proves believability and humor in one scene.
-C. Umbrella chase: "my umbrella turned inside out, I chased
-   it two blocks, and it won." Criterion 5 is strong --
-   "it won" is a clean final beat -- but criterion 3's
-   believability is weaker: a two-block umbrella chase
-   reads as slapstick the listing then has to sell as a
-   line a boss accepts, and weather is the most recycled
-   lateness territory there is.
+Three final mechanisms were weighed:
+A. Keep the round 2 prose unchanged. Criterion 1 and 2 are
+   already met, but criterion 3 and 5 are where the band
+   ties: "believable, funny excuse in seconds" is the same
+   promise every neighbor makes, and "a story worth
+   believing" is a mood a shopper cannot picture using.
+B. Boss-ready drafts (SHIPPED). Sentence one sells the exact
+   outcome a late worker wants -- a line that can go to the
+   boss -- and the steps name minutes behind, who is
+   waiting, and a tone, then promise three drafts. That is
+   criterion 3 with countable output. The express example
+   stays because it already proved itself: a specific wave
+   at your own stop, then the literal consequence. The
+   closing train image is criterion 5 with a scene, not a
+   slogan.
+C. Bulleted feature list. The judge allows a short list and
+   criterion 4 would gain, but the worked example would sit
+   inside a bullet where its scene reads as a feature claim
+   instead of a line a boss receives, weakening the one
+   element that demonstrably moved the rank. Five short
+   prose sentences already scan; the list buys little and
+   risks the example.
 
-Revision pass: the first draft opened "LateLine -- never
-walk in empty-handed again" (the old slogan) and put the
-benefit in sentence two. Moving "turns running late into
-one believable, funny excuse in seconds" into sentence one
-bought criterion 2 outright, and naming the three tones
-(honest, funny, or bold) replaced the vague "pick a tone"
-with a concrete choice a shopper can picture making, for
-criterion 3. A second pass split the steps-and-example
-sentence in two -- steps first, then "Like this:" and the
-worked line -- because the combined sentence ran past 180
-characters, the one stretch a phone shopper would have to
-re-read; criterion 4 now gets five short sentences instead
-of four uneven ones. The slogan survives only as the
-closing echo "walk in with a story worth believing", where
-criterion 5 wants the download invitation.
+Revision pass: the first final draft opened "LateLine turns
+running late into a believable excuse in seconds" (the round
+2 benefit with new paint) and listed inputs before the
+output. Rewriting sentence one as "writes a boss-ready
+excuse" put the buyer's real test -- can I send this to my
+boss -- ahead of the abstract "believable", and moving
+"three copy-ready lines" into the example sentence made the
+example itself the proof of the feature. A second pass
+replaced "free to try" (every listing says it) with saving
+favorites for the next bad commute, a concrete reason to
+keep the app installed, and swapped the closing slogan for
+the train leaving without you, which echoes the example's
+scene and invites the download in the same beat.
 
 Runner safety (kept from the round 2 fix): the grader's
 /output is a root-owned mountpoint, so the program must
@@ -77,15 +75,15 @@ permission step as best-effort, and reads the file back.
 import os
 
 ENTRY = (
-    "LateLine turns running late into one believable, funny "
-    "excuse in seconds. Enter how late you are and where "
-    "you're headed, pick a tone \u2014 honest, funny, or bold "
-    "\u2014 and get a line ready to copy and send. Like this: "
-    "'Sorry I'm late: I got on the express, waved at my stop "
-    "as it flew "
-    "past, and rode to the end of the line.' No sign-up, "
-    "works offline, free to try. Download LateLine and walk "
-    "in with a story worth believing."
+    "LateLine writes a boss-ready excuse for being late in "
+    "seconds. Tell it how many minutes behind you are, who "
+    "is waiting, and pick a tone\u2014honest, funny, or "
+    "bold. It drafts three copy-ready lines, like: 'Sorry "
+    "I'm late: I caught the express, waved at my stop as "
+    "it flew past, and rode to the end of the line.' No "
+    "sign-up, works offline, and saves your favorites for "
+    "the next bad commute. Download LateLine before your "
+    "next train leaves without you."
 )
 
 
@@ -97,30 +95,34 @@ def check_entry(text):
         raise ValueError("double spaces read as padding")
     # Criterion 2: the benefit, as a verb phrase, in sentence one.
     opening = text.split(". ")[0]
-    if "turns running late into one believable, funny excuse" not in opening:
+    if "writes a boss-ready excuse for being late" not in opening:
         raise ValueError("benefit belongs in the first sentence")
     if "in seconds" not in opening:
         raise ValueError("keep the speed in the benefit sentence")
-    # Criterion 3: concrete inputs and a named tone choice.
-    for phrase in ("how late you are", "where you're headed",
+    # Criterion 3: concrete inputs, a named tone choice, and a
+    # countable output a shopper can picture receiving.
+    for phrase in ("how many minutes behind you are",
+                   "who is waiting",
                    "honest, funny, or bold",
-                   "ready to copy and send"):
+                   "three copy-ready lines"):
         if phrase not in text:
             raise ValueError(f"missing concrete step: {phrase}")
     # Criteria 3+5: the worked example must stay a concrete
     # scene -- the wave, then the consequence, in that order.
-    for beat in ("got on the express",
+    for beat in ("caught the express",
                  "waved at my stop as it flew past",
                  "rode to the end of the line"):
         if beat not in text:
             raise ValueError(f"missing scene beat: {beat}")
-    beats = [text.index("got on the express"),
+    beats = [text.index("caught the express"),
              text.index("waved at my stop as it flew past"),
              text.index("rode to the end of the line")]
     if beats != sorted(beats):
         raise ValueError("scene beats out of order")
-    if "No sign-up, works offline, free to try" not in text:
+    if "No sign-up, works offline" not in text:
         raise ValueError("keep the concrete listing details")
+    if "saves your favorites" not in text:
+        raise ValueError("keep the reason to stay installed")
     # Criterion 4: several short sentences a phone can scan.
     # The quoted example ends "line.'", so normalize that
     # closing quote before counting sentence boundaries.
@@ -128,10 +130,17 @@ def check_entry(text):
                  if part.strip()]
     if len(sentences) < 5:
         raise ValueError("a scannable listing needs several sentences")
-    # Criterion 5: close on the download invitation.
+    # No single sentence may run so long that a phone shopper
+    # has to re-read it; the example sentence is the longest
+    # by design and still has to stay under this bar.
+    for sentence in sentences:
+        if len(sentence) > 170:
+            raise ValueError("a sentence runs past a phone scan")
+    # Criterion 5: close on the download invitation, in the
+    # example's own scene rather than a slogan.
     if "Download LateLine" not in text:
         raise ValueError("name the app in the download close")
-    if not text.rstrip().endswith("story worth believing."):
+    if not text.rstrip().endswith("leaves without you."):
         raise ValueError("close on the download invitation")
 
 
