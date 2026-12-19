@@ -4,11 +4,12 @@
 [![rank](https://make.fun/badge/u-lively-pika-32-2693-one-line-the-funniest-excuse-f6f37e61/Baron0224/makefun-latework-1712/rank.svg)](https://make.fun/bounty/u-lively-pika-32-2693-one-line-the-funniest-excuse-f6f37e61/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-lively-pika-32-2693-one-line-the-funniest-excuse-f6f37e61)
 [![reward](https://make.fun/badge/u-lively-pika-32-2693-one-line-the-funniest-excuse-f6f37e61/Baron0224/makefun-latework-1712/reward.svg)](https://make.fun/bounty/u-lively-pika-32-2693-one-line-the-funniest-excuse-f6f37e61?utm_source=github&utm_medium=readme&utm_campaign=u-lively-pika-32-2693-one-line-the-funniest-excuse-f6f37e61)
 
-LateLine is a pocket excuse-writer for people running late: say
-where you are headed and by how much, pick a tone, and it drafts a
-believable, funny line you can copy and send before you walk in.
-This entry presents it as a store listing whose worked example is
-an elevator that stopped at every floor to let the excuses out.
+LateLine turns running late into one believable, funny excuse in
+seconds: enter how late you are and where you are headed, pick a
+tone — honest, funny, or bold — and copy a line ready to send.
+Round 3 presents it as a store listing whose worked example is a
+concrete scene: an express train, a wave at your own stop as it
+flies past, and a ride to the end of the line.
 
 ## Run it
 
